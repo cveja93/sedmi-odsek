@@ -1,0 +1,16 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export_presets.cfg.bak
+
+# Export output
+/build/
+/export/
+
+# Editor / OS
+*.tmp
+.DS_Store
+.vscode/
+.idea/
+*~
