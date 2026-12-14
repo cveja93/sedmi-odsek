@@ -23,11 +23,14 @@ and NOT a designer. Visual design (mockups, style) comes from Gemini; Claude imp
 (theme, layout, scaling) and fills any gaps the mockups don't cover.
 
 ## Tech
-- Godot 4.x, GDScript with static typing everywhere (`var x: int`, typed returns).
+- Godot 4.8 (standard build, binary `~/.local/bin/godot`), GDScript with static typing everywhere
+  (`var x: int`, typed returns). Project setting warns on untyped declarations.
+- Renderer: GL Compatibility (2D UI game, runs on older Windows PCs). Base resolution 1280x720,
+  stretch `canvas_items` + aspect `expand`.
 - Developed on Ubuntu. Export targets: Windows + Linux.
 - No external addons unless asked. GUT may be added later for tests.
 - Check for parse/runtime errors after changes: `godot --headless --path . --quit`
-  (binary may be named `godot4` on this machine).
+  After adding new assets (fonts, images) run `godot --headless --path . --import` first.
 - Game text is in Serbian (Latin script) first; keep all strings in data files so translation is possible later.
 
 ## Game structure
@@ -138,8 +141,12 @@ Event:
   - desktop `#16191e`, window `#232830`, paper `#e8e0cc`, ink `#2b2620`
   - highlight / selectable fragment `#d9a441`, danger / stamp `#b3362b`, verified `#5f8f5a`
   - occult accent (rare, special moments) `#6c4fa3`
-- Fonts (free, OFL, Google Fonts): "IBM Plex Mono" for documents and terminal,
-  "IBM Plex Sans" for UI, "Special Elite" for stamps and case titles.
+- Fonts (free, from Google Fonts, licenses next to the files in `ui/theme/fonts/`): "IBM Plex Mono" (OFL)
+  for documents and terminal, "IBM Plex Sans" (OFL, variable) for UI, "Special Elite" (Apache 2.0)
+  for stamps and case titles. All cover Serbian Latin (č ć š ž đ).
+- Theme type variations in `desk_theme.tres` (use via `theme_type_variation`, don't override per node):
+  `Desktop` (Panel), `Taskbar`, `PaperPanel` (PanelContainer), `DocLabel`, `TerminalLabel`,
+  `StampLabel`, `TitleLabel` (Label). Add new variations to the theme rather than local overrides.
 - Windows: draggable, closable, z-ordered by a simple window manager. Layout inside with Containers only.
 - Fragments are visibly highlighted text the player drags onto a dossier field; a valid drop target glows.
 - Must work from 1280x720 to 4K.
@@ -164,7 +171,7 @@ Case 1 "Krv na Adi" only, ~1 hour of play:
 - Keep this file updated when architecture or structure changes.
 
 ## Status
-- [ ] Project skeleton + autoloads
+- [x] Project skeleton + autoloads (Phase 0: autoloads are empty stubs, logic comes in Phase 1)
 - [ ] Desk window manager
 - [ ] Source viewers (chat, call, cctv, article)
 - [ ] Fragments + dossier drag-and-drop

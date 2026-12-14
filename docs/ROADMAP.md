@@ -5,7 +5,7 @@ Every phase ends with something you can **run and check**. One phase = one or mo
 
 ---
 
-## Phase 0 — Setup
+## Phase 0 — Setup ✅
 - Install Godot 4 (standard build, not .NET), git repo, `.gitignore`.
 - `project.godot`, folder structure from CLAUDE.md, empty autoloads registered.
 - Fonts (IBM Plex Mono/Sans, Special Elite) in `ui/theme/fonts/`, basic `desk_theme.tres`.
