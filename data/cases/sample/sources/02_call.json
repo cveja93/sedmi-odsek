@@ -1,0 +1,22 @@
+{
+  "id": "src_sample_call_01",
+  "type": "call",
+  "title": "Poziv: anonimna dojava",
+  "unlock": {"flag": "case_started"},
+  "caller": "Anonimni pozivalac",
+  "callee": "Dežurna linija",
+  "date": "14.11. 08:40",
+  "duration": "01:12",
+  "lines": [
+    {"speaker": "Dežurni", "text": "Dežurna, izvolite."},
+    {"speaker": "Pozivalac", "text": "Taj bledi što ga tražite, on je noćas bio kod kuće, na Banovom brdu. Nije izlazio.",
+     "fragments": [{"id": "frag_sample_003", "text": "noćas bio kod kuće, na Banovom brdu",
+                    "target": "person_sample_unknown", "field": "movements",
+                    "value": "Stan na Banovom brdu, cele noći"}]},
+    {"speaker": "Pozivalac", "text": "Požeška, iznad pekare. Proverite sami.",
+     "fragments": [{"id": "frag_sample_004", "text": "Požeška, iznad pekare",
+                    "target": "person_sample_unknown", "field": "address",
+                    "value": "Požeška, iznad pekare (Banovo brdo)"}]},
+    {"speaker": "Dežurni", "text": "Vaše ime, molim? ... Halo?"}
+  ]
+}

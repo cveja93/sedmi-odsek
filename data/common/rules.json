@@ -1,0 +1,7 @@
+{
+  "balance_min": -100,
+  "balance_max": 100,
+  "attention_min": 0,
+  "attention_max": 100,
+  "source_types": ["chat", "call", "cctv", "article", "archive", "social", "police", "dream"]
+}

@@ -13,7 +13,7 @@ Every phase ends with something you can **run and check**. One phase = one or mo
 
 **Done when:** `godot --headless --path . --quit` gives no errors and F5 opens an empty dark desktop.
 
-## Phase 1 — Core logic, no UI
+## Phase 1 — Core logic, no UI ✅
 Most of the "engine" is plain data and logic, so it can be tested without any UI.
 - `GameState`: flags, day, balance, public attention, dossiers, uploaded fragments → `to_dict()/from_dict()`.
 - `EventBus`: signals (`fragment_assigned`, `uploaded`, `day_advanced`, `source_unlocked`, ...).
@@ -21,7 +21,7 @@ Most of the "engine" is plain data and logic, so it can be tested without any UI
 - `Conditions.eval(expr) -> bool`: `all/any/not/flag/balance_gt/day_gte/...`.
 - `CaseRunner`: unlock sources, event queue with `delay_days`, effects.
 - `SaveSystem`: GameState ↔ JSON file.
-- GUT + tests for conditions, events and save/load.
+- Built-in test runner (no GUT) + tests for conditions, events, save/load and data.
 - **Case data validator** (`tools/validate_case.py` or GDScript): broken ids, fragments with no target,
   contradictions pointing at missing fragments, events that can never fire.
 
@@ -85,7 +85,7 @@ In order: `chat` → `call` (transcript) → `article` → `cctv` (stills + time
 ## Phase 9 — Polish + export (end of MVP)
 - CRT/scanline shader (toggleable), sound (keyboard, notifications, ambience).
 - Settings (CRT, volume, fullscreen), save/load from the menu, main menu.
-- Export Windows + Linux.
+- Export Windows + Linux. Export presets must include `*.json` (non-resource files) or data won't load.
 
 **MVP gate:** give the game to 2–3 people. Is the desk fun? If not, fix the desk before adding the map.
 

@@ -1,0 +1,17 @@
+{
+  "id": "src_sample_article_01",
+  "type": "article",
+  "title": "Vest: „Uznemirenost na Adi“",
+  "unlock": {"flag": "ada_searched"},
+  "outlet": "Prestonički glasnik",
+  "date": "15.11.",
+  "headline": "Na Adi pronađen pas bez kapi krvi",
+  "paragraphs": [
+    {"text": "Šetači su jutros kod mosta na Adi Ciganliji pronašli mrtvog psa. Veterinar tvrdi da u telu nije bilo krvi."},
+    {"text": "Ribolovci kažu da noću viđaju visokog muškarca u dugom kaputu, uvek posle ponoći.",
+     "fragments": [{"id": "frag_sample_007", "text": "uvek posle ponoći",
+                    "target": "person_sample_unknown", "field": "notes",
+                    "value": "Viđan na Adi samo posle ponoći"}]},
+    {"text": "Policija nije želela da komentariše."}
+  ]
+}

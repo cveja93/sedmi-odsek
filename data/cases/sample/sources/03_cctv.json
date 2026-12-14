@@ -1,0 +1,20 @@
+{
+  "id": "src_sample_cctv_01",
+  "type": "cctv",
+  "title": "CCTV: KAM-AC-07, ulaz na Adu",
+  "unlock": {"uploaded": "frag_sample_001"},
+  "camera": "KAM-AC-07",
+  "location": "Ada Ciganlija, ulaz kod mosta",
+  "date": "14.11.",
+  "entries": [
+    {"time": "01:52", "image": "", "text": "Žena (odgovara opisu Marije K.) prolazi ka mostu, sama.",
+     "fragments": [{"id": "frag_sample_005", "text": "prolazi ka mostu, sama",
+                    "target": "person_sample_marija", "field": "movements",
+                    "value": "Ulaz na Adu kod mosta, 01:52 (CCTV)"}]},
+    {"time": "01:53", "image": "", "text": "Žena se zaustavlja i razgovara, okrenuta ulevo. Niko drugi u kadru.",
+     "fragments": [{"id": "frag_sample_006", "text": "Niko drugi u kadru",
+                    "target": "person_sample_unknown", "field": "notes",
+                    "value": "Ne vidi se na kameri dok ga svedok vidi (maska?)"}]},
+    {"time": "01:55", "image": "", "text": "Žena odlazi brzim korakom, osvrće se."}
+  ]
+}

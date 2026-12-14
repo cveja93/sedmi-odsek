@@ -1,0 +1,19 @@
+{
+  "id": "src_sample_chat_01",
+  "type": "chat",
+  "title": "SMS: Marija K. ↔ nepoznat broj",
+  "unlock": {"flag": "case_started"},
+  "participants": ["Marija", "Nepoznat broj"],
+  "date": "14.11.",
+  "messages": [
+    {"from": "Marija", "time": "02:14", "text": "Videla sam ga na Adi. Bio je bled kao kreč.",
+     "fragments": [{"id": "frag_sample_001", "text": "Videla sam ga na Adi",
+                    "target": "person_sample_unknown", "field": "movements",
+                    "value": "Ada Ciganlija, oko 02:00"}]},
+    {"from": "Nepoznat broj", "time": "02:15", "text": "Koga? Gde si ti u ovo doba?"},
+    {"from": "Marija", "time": "02:16", "text": "Vraćala sam se sa splava. Kod mosta, oko dva. Nije imao senku, kunem ti se.",
+     "fragments": [{"id": "frag_sample_002", "text": "Vraćala sam se sa splava",
+                    "target": "person_sample_marija", "field": "movements",
+                    "value": "Splav na Adi → most, oko 02:00"}]}
+  ]
+}

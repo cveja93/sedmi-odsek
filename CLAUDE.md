@@ -28,9 +28,13 @@ and NOT a designer. Visual design (mockups, style) comes from Gemini; Claude imp
 - Renderer: GL Compatibility (2D UI game, runs on older Windows PCs). Base resolution 1280x720,
   stretch `canvas_items` + aspect `expand`.
 - Developed on Ubuntu. Export targets: Windows + Linux.
-- No external addons unless asked. GUT may be added later for tests.
+- No external addons unless asked. Tests use a tiny built-in runner (no GUT).
 - Check for parse/runtime errors after changes: `godot --headless --path . --quit`
   After adding new assets (fonts, images) run `godot --headless --path . --import` first.
+- Run tests: `godot --headless --path . -s res://tests/framework/run_tests.gd` (add `-- <name>` to filter files).
+  Tests are `tests/test_*.gd` extending `TestCase`; every `test_*` method runs. Exit code 1 on failure.
+- Validate case data: `godot --headless --path . -s res://tools/validate_case.gd [-- <case_id>]`.
+- `--check-only --script` reports false "Identifier not found" errors for autoloads; use the commands above instead.
 - Game text is in Serbian (Latin script) first; keep all strings in data files so translation is possible later.
 
 ## Game structure
@@ -71,6 +75,7 @@ public attention and key flags.
 ```
 res://
   autoload/        # GameState, EventBus, DataDB, CaseRunner, SaveSystem
+  core/            # non-autoload logic: Conditions, CaseValidator (pure, static, testable)
   desk/            # terminal OS: window manager, source viewers, dossier, upload
     viewers/       # one scene per source type (chat, call, cctv, article, archive...)
   map/             # city map scene, municipality polygons, map actions
@@ -81,7 +86,9 @@ res://
     cases/<case_id>/   # case.json, sources/*.json, people.json, events.json
     common/            # factions, agents, foreign services
   assets/          # portraits, photos, map art, audio
-  tests/
+  tests/           # test_*.gd + framework/ (TestCase base, run_tests.gd)
+  tools/           # headless command-line tools (validate_case.gd)
+  docs/            # ROADMAP.md, data_format.md, ui/ (Gemini mockups)
 ```
 
 ## Architecture rules
@@ -91,7 +98,12 @@ res://
 - Story logic is driven by **flags** (`Dictionary[String, Variant]` in `GameState`) and **conditions**.
   Conditions are small JSON expressions evaluated by one function, e.g.
   `{"all": [{"flag": "uploaded_frag_ada_003"}, {"balance_gt": 10}]}`.
-- `CaseRunner` advances days, unlocks sources, fires events when conditions match.
+- `CaseRunner` advances days, unlocks sources, fires events when conditions match. It is the only
+  thing that mutates `GameState` during play (plus `SaveSystem` on load) and emits the `EventBus` signals.
+- Autoload scripts have class names for typing and tests: `GameStateData` (GameState), `CaseDB` (DataDB).
+  `Conditions.evaluate(expr, state)` takes the state explicitly, so tests can use a fresh `GameStateData`.
+- `data/cases/sample/` is a dev case the tests depend on; change it only together with the tests.
+- Full data format: `docs/data_format.md`. Keep it updated when the format changes.
 - Save/load = serialize `GameState` to JSON. No node references in state.
 
 ## Data examples
@@ -176,7 +188,7 @@ Case 1 "Krv na Adi" only, ~1 hour of play:
 - [ ] Source viewers (chat, call, cctv, article)
 - [ ] Fragments + dossier drag-and-drop
 - [ ] Contradictions
-- [ ] Upload + flags + delayed events (CaseRunner)
+- [~] Upload + flags + delayed events (CaseRunner): logic + tests done (Phase 1), UI in Phase 6
 - [ ] Case 1 content
 - [ ] Debrief screen
-- [ ] Save/load
+- [~] Save/load: SaveSystem + tests done (Phase 1), menu UI in Phase 9

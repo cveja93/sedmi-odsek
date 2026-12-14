@@ -1,0 +1,23 @@
+[
+  {"id": "evt_sample_team_ada", "when": {"uploaded": "frag_sample_001"}, "delay_days": 1,
+   "effects": [{"set_flag": "ada_searched"}, {"public_attention": 5}],
+   "text": "Terenski tim je obišao obalu kod mosta na Adi. Pronađen je mrtav pas, bez krvi. Novinari su stigli pre nas."},
+
+  {"id": "evt_sample_raid_wrong_flat", "when": {"uploaded": "frag_sample_003"}, "delay_days": 1,
+   "effects": [{"public_attention": 15}, {"balance": -10}, {"set_flag": "innocent_arrested"}],
+   "text": "Tim je upao u stan na Banovom brdu. Pogrešan čovek."},
+
+  {"id": "evt_sample_glamour_noted", "when": {"uploaded": "frag_sample_006"}, "delay_days": 0,
+   "effects": [{"balance": 5}, {"set_flag": "glamour_suspected"}],
+   "text": "Odsek beleži: subjekt se ne vidi na kameri. Slučaj ostaje u nadležnosti Sedmog odseka."},
+
+  {"id": "evt_sample_media_pressure", "when": {"all": [{"day_gte": 3}, {"not": {"flag": "ada_searched"}}]},
+   "delay_days": 0,
+   "effects": [{"public_attention": 10}],
+   "text": "Mediji pišu o „vampiru sa Ade“. Odsek ćuti."},
+
+  {"id": "evt_sample_end_good", "when": {"all": [{"day_gte": 3}, {"flag": "glamour_suspected"}, {"not": {"flag": "innocent_arrested"}}]},
+   "delay_days": 0,
+   "effects": [{"end_case": "ending_sample_good"}],
+   "text": "Subjekt je pod nadzorom. Javnost ne zna ništa."}
+]

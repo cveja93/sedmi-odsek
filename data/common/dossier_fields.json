@@ -1,0 +1,8 @@
+[
+  {"id": "name",        "label": "Ime"},
+  {"id": "address",     "label": "Adresa"},
+  {"id": "connections", "label": "Veze"},
+  {"id": "movements",   "label": "Kretanje"},
+  {"id": "notes",       "label": "Beleške"},
+  {"id": "nature",      "label": "Pretpostavljena priroda"}
+]

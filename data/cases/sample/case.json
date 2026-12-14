@@ -1,0 +1,18 @@
+{
+  "id": "sample",
+  "title": "Probni slučaj",
+  "description": "Mali slučaj za testove i razvoj. Nije deo kampanje.",
+  "days": 3,
+  "start": {
+    "balance": 0,
+    "public_attention": 10,
+    "flags": ["case_started"]
+  },
+  "contradictions": [
+    {
+      "id": "contra_sample_01",
+      "fragments": ["frag_sample_001", "frag_sample_003"],
+      "prompt": "Gde je nepoznati bio oko 02:00?"
+    }
+  ]
+}
